@@ -10,7 +10,9 @@ requires-python = ">=3.14"
 license = "MIT"
 license-files = ["LICENSE"]
 classifiers = ["Private :: Do Not Upload"]
-dependencies = []
+dependencies = [
+    "img2pdf>=0.6.3",
+]
 
 [project.scripts]
 folio-binder = "folio_binder.cli:main"
@@ -32,6 +34,10 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 [tool.mypy]
 strict = true
 files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = "img2pdf"
+ignore_missing_imports = true
 
 [tool.pytest]
 testpaths = ["tests"]
