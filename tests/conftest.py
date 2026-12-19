@@ -1,10 +1,12 @@
 from collections.abc import Iterator
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from io import BytesIO
 from threading import Thread
 from urllib.parse import parse_qs, urlparse
 
 import pytest
+from PIL import Image
 
 LAST_PAGE = 3
 
@@ -15,7 +17,9 @@ class FakeSiteHandler(BaseHTTPRequestHandler):
 
         if url.path.startswith("/images/"):
             page = url.path.removeprefix("/images/").removesuffix(".jpg")
-            self._send("image/jpeg", f"image {page}".encode())
+            image = BytesIO()
+            Image.new("RGB", (int(page) * 10, 100)).save(image, "JPEG")
+            self._send("image/jpeg", image.getvalue())
             return
 
         page_number = int(parse_qs(url.query)["page"][0])

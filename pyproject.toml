@@ -13,6 +13,7 @@ classifiers = ["Private :: Do Not Upload"]
 dependencies = [
     "img2pdf>=0.6.3",
     "playwright>=1.66.1",
+    "typer>=0.29.5",
 ]
 
 [project.scripts]
