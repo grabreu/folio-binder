@@ -5,6 +5,7 @@ import pytest
 from folio_binder.binding import (
     PageStorage,
     Viewer,
+    bind,
     discover_total_pages,
     download_missing_pages,
 )
@@ -40,3 +41,15 @@ def test_downloads_only_the_missing_pages() -> None:
         call(1, b"image 1"),
         call(3, b"image 3"),
     ]
+
+
+def test_binds_every_discovered_page() -> None:
+    viewer = create_autospec(Viewer, instance=True)
+    viewer.get_total_pages.return_value = 3
+    page_storage = create_autospec(PageStorage, instance=True)
+    page_storage.has_page.return_value = False
+
+    bind(viewer, page_storage, probe_page=99999)
+
+    viewer.get_total_pages.assert_called_once_with(99999)
+    assert viewer.download_page.call_args_list == [call(1), call(2), call(3)]
