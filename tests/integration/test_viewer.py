@@ -1,6 +1,8 @@
 from collections.abc import Iterator
+from io import BytesIO
 
 import pytest
+from PIL import Image
 from playwright.sync_api import Page, sync_playwright
 
 from folio_binder.viewer import PlaywrightViewer
@@ -33,4 +35,4 @@ def test_downloads_the_image_of_a_page(browser_page: Page, viewer_url: str) -> N
 
     image = viewer.download_page(2)
 
-    assert image == b"image 2"
+    assert Image.open(BytesIO(image)).width == 20
