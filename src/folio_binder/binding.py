@@ -29,3 +29,8 @@ def download_missing_pages(
 
         image = viewer.download_page(page)
         page_storage.save_page(page, image)
+
+
+def bind(viewer: Viewer, page_storage: PageStorage, probe_page: int) -> None:
+    total_pages = discover_total_pages(viewer, probe_page)
+    download_missing_pages(viewer, page_storage, total_pages)
