@@ -1,0 +1,36 @@
+from collections.abc import Iterator
+
+import pytest
+from playwright.sync_api import Page, sync_playwright
+
+from folio_binder.viewer import PlaywrightViewer
+
+IMAGE_SELECTOR = 'img[alt="Página {page}"]'
+
+
+@pytest.fixture
+def browser_page() -> Iterator[Page]:
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+
+        yield browser.new_page()
+
+        browser.close()
+
+
+def test_discovers_the_last_page_by_the_redirect(
+    browser_page: Page, viewer_url: str
+) -> None:
+    viewer = PlaywrightViewer(browser_page, viewer_url, IMAGE_SELECTOR)
+
+    total_pages = viewer.get_total_pages(99999)
+
+    assert total_pages == 3
+
+
+def test_downloads_the_image_of_a_page(browser_page: Page, viewer_url: str) -> None:
+    viewer = PlaywrightViewer(browser_page, viewer_url, IMAGE_SELECTOR)
+
+    image = viewer.download_page(2)
+
+    assert image == b"image 2"

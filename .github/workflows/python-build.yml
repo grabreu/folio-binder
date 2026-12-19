@@ -32,6 +32,9 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
+      - name: Install browser
+        run: uv run playwright install --with-deps chromium
+
       - name: Verify formatting
         run: uv run ruff format --check
 

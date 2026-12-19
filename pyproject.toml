@@ -12,6 +12,7 @@ license-files = ["LICENSE"]
 classifiers = ["Private :: Do Not Upload"]
 dependencies = [
     "img2pdf>=0.6.3",
+    "playwright>=1.66.1",
 ]
 
 [project.scripts]
