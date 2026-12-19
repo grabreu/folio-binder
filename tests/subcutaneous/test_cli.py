@@ -21,6 +21,9 @@ def test_binds_the_whole_viewer_into_a_pdf(
             'img[alt="Página {page}"]',
             "--output",
             str(output),
+            "--profile",
+            str(tmp_path / "profile"),
+            "--headless",
         ],
     )
 

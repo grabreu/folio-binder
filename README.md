@@ -3,7 +3,7 @@
 [![pipeline](https://github.com/grabreu/folio-binder/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/grabreu/folio-binder/actions/workflows/pipeline.yml)
 [![License](https://img.shields.io/github/license/grabreu/folio-binder)](LICENSE)
 
-Command line tool that downloads the page images of a web viewer and binds them into one PDF. Planned: sign-in, so sites that require it do not work yet.
+Command line tool that downloads the page images of a web viewer and binds them into one PDF.
 
 For lawful content that has no download button.
 
@@ -17,15 +17,20 @@ Once:
 
 ```powershell
 uv run playwright install chromium
+uv tool install -e .
 ```
 
 Then:
 
 ```powershell
-uv run folio-binder (Read-Host "Viewer URL") --image-selector (Read-Host "Image selector") --output book.pdf
+folio-binder (Read-Host "Viewer URL") --output (Read-Host "PDF path")
 ```
 
-The selector uses `{page}` for the page number, such as `img[alt="Page {page}"]`. Downloaded pages stay in `book/`, next to the PDF, and a new run only downloads the missing ones.
+The output must end in `.pdf`. Downloaded pages stay in a folder of the same name, next to the PDF, and a new run only downloads the missing ones.
+
+The page image is found by `img[alt='Página {page}']`. For another site, pass `--image-selector`, with `{page}` for the page number and single quotes inside it.
+
+If the site asks for sign-in, sign in by hand in the browser window and press Enter. The session is kept in `~/.folio-binder/profile`.
 
 ## Commands
 

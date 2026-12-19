@@ -36,3 +36,13 @@ def test_downloads_the_image_of_a_page(browser_page: Page, viewer_url: str) -> N
     image = viewer.download_page(2)
 
     assert Image.open(BytesIO(image)).width == 20
+
+
+def test_is_not_signed_in_when_the_image_is_missing(
+    browser_page: Page, viewer_url: str
+) -> None:
+    viewer = PlaywrightViewer(browser_page, viewer_url, "img#missing")
+
+    signed_in = viewer.is_signed_in()
+
+    assert signed_in is False
