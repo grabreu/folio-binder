@@ -1,3 +1,4 @@
+import time
 from urllib.parse import parse_qs, urljoin, urlparse
 
 from playwright.sync_api import Page, TimeoutError
@@ -7,11 +8,16 @@ from folio_binder.binding import Viewer
 
 class PlaywrightViewer(Viewer):
     def __init__(
-        self, browser_page: Page, viewer_url: str, image_selector: str
+        self,
+        browser_page: Page,
+        viewer_url: str,
+        image_selector: str,
+        pause_seconds: float = 1,
     ) -> None:
         self.browser_page = browser_page
         self.viewer_url = viewer_url
         self.image_selector = image_selector
+        self.pause_seconds = pause_seconds
 
     def get_total_pages(self, probe_page: int) -> int:
         self.browser_page.goto(f"{self.viewer_url}?page={probe_page}")
@@ -20,6 +26,7 @@ class PlaywrightViewer(Viewer):
         return self._page_number(self.browser_page.url)
 
     def download_page(self, page: int) -> bytes:
+        time.sleep(self.pause_seconds)
         self.browser_page.goto(f"{self.viewer_url}?page={page}")
 
         source = self.browser_page.locator(self._selector(page)).get_attribute("src")

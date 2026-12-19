@@ -26,7 +26,7 @@ Then:
 folio-binder (Read-Host "Viewer URL") --output (Read-Host "PDF path")
 ```
 
-The output must end in `.pdf`. Downloaded pages stay in a folder of the same name, next to the PDF, and a new run only downloads the missing ones.
+The output must end in `.pdf`. Downloaded pages stay in a folder of the same name, next to the PDF, and a new run only downloads the missing ones. It waits 1 second before each download; change it with `--pause`.
 
 The page image is found by `img[alt='Página {page}']`. For another site, pass `--image-selector`, with `{page}` for the page number and single quotes inside it.
 
