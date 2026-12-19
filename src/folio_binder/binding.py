@@ -1,8 +1,14 @@
 from typing import Protocol
 
 
+class PageStorage(Protocol):
+    def has_page(self, page: int) -> bool: ...
+    def save_page(self, page: int, image: bytes) -> None: ...
+
+
 class Viewer(Protocol):
     def get_total_pages(self, probe_page: int) -> int: ...
+    def download_page(self, page: int) -> bytes: ...
 
 
 def discover_total_pages(viewer: Viewer, probe_page: int) -> int:
@@ -12,3 +18,14 @@ def discover_total_pages(viewer: Viewer, probe_page: int) -> int:
         raise ValueError("Discovered a total of 1 page")
 
     return total_pages
+
+
+def download_missing_pages(
+    viewer: Viewer, page_storage: PageStorage, total_pages: int
+) -> None:
+    for page in range(1, total_pages + 1):
+        if page_storage.has_page(page):
+            continue
+
+        image = viewer.download_page(page)
+        page_storage.save_page(page, image)
