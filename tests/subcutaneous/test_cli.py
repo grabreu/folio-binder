@@ -24,6 +24,8 @@ def test_binds_the_whole_viewer_into_a_pdf(
             "--profile",
             str(tmp_path / "profile"),
             "--headless",
+            "--pause",
+            "0",
         ],
     )
 

@@ -21,6 +21,9 @@ def bind_command(
     probe_page: Annotated[
         int, typer.Option(help="Page number past the last one")
     ] = 99999,
+    pause: Annotated[
+        float, typer.Option(min=0, help="Seconds to wait before each download")
+    ] = 1,
     profile: Annotated[
         Path, typer.Option(help="Folder that keeps the browser session")
     ] = DEFAULT_PROFILE,
@@ -32,7 +35,7 @@ def bind_command(
         context = playwright.chromium.launch_persistent_context(
             profile, headless=headless
         )
-        viewer = PlaywrightViewer(context.new_page(), viewer_url, image_selector)
+        viewer = PlaywrightViewer(context.new_page(), viewer_url, image_selector, pause)
 
         while not viewer.is_signed_in():
             input("Sign in and press Enter")
