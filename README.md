@@ -1,5 +1,6 @@
 # folio-binder
 
+[![pipeline](https://github.com/grabreu/folio-binder/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/grabreu/folio-binder/actions/workflows/pipeline.yml)
 [![License](https://img.shields.io/github/license/grabreu/folio-binder)](LICENSE)
 
 Command line tool that downloads the page images of a web viewer and binds them into one PDF. Planned: only the project skeleton exists so far.
