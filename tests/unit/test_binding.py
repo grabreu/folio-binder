@@ -1,8 +1,13 @@
-from unittest.mock import create_autospec
+from unittest.mock import call, create_autospec
 
 import pytest
 
-from folio_binder.binding import Viewer, discover_total_pages
+from folio_binder.binding import (
+    PageStorage,
+    Viewer,
+    discover_total_pages,
+    download_missing_pages,
+)
 
 
 def test_returns_the_discovered_total_pages() -> None:
@@ -20,3 +25,18 @@ def test_rejects_a_total_of_one_page() -> None:
 
     with pytest.raises(ValueError, match="total of 1"):
         discover_total_pages(viewer, probe_page=99999)
+
+
+def test_downloads_only_the_missing_pages() -> None:
+    viewer = create_autospec(Viewer, instance=True)
+    viewer.download_page.side_effect = lambda page: f"image {page}".encode()
+    page_storage = create_autospec(PageStorage, instance=True)
+    page_storage.has_page.side_effect = lambda page: page == 2
+
+    download_missing_pages(viewer, page_storage, total_pages=3)
+
+    assert viewer.download_page.call_args_list == [call(1), call(3)]
+    assert page_storage.save_page.call_args_list == [
+        call(1, b"image 1"),
+        call(3, b"image 3"),
+    ]
