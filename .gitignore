@@ -22,3 +22,10 @@ desktop.ini
 # AI agents (local only)
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
