@@ -37,3 +37,6 @@ files = ["src", "tests"]
 testpaths = ["tests"]
 addopts = ["--import-mode=importlib"]
 strict = true
+
+[tool.uv]
+required-version = ">=0.12.10,<0.13.0"
