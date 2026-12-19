@@ -33,7 +33,7 @@ Command line tool that downloads the page images of a web viewer and binds them 
 
 ## Verifying changes
 
-No checks yet. Tests will use `pytest`, and lint and format `ruff`.
+No checks yet. Tests will use `pytest`, lint and format `ruff`, and type checking `mypy`.
 
 ## Conventions
 
