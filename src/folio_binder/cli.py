@@ -9,26 +9,37 @@ from folio_binder.pdf import build_pdf
 from folio_binder.storage import LocalPageStorage
 from folio_binder.viewer import PlaywrightViewer
 
+DEFAULT_PROFILE = Path.home() / ".folio-binder" / "profile"
+
 
 def bind_command(
     viewer_url: Annotated[str, typer.Argument(help="Viewer URL, without ?page=")],
+    output: Annotated[Path, typer.Option(help="PDF file to create")],
     image_selector: Annotated[
         str, typer.Option(help="CSS selector of the image, with {page}")
-    ],
-    output: Annotated[Path, typer.Option(help="PDF file to create")],
+    ] = "img[alt='Página {page}']",
     probe_page: Annotated[
         int, typer.Option(help="Page number past the last one")
     ] = 99999,
+    profile: Annotated[
+        Path, typer.Option(help="Folder that keeps the browser session")
+    ] = DEFAULT_PROFILE,
+    headless: Annotated[bool, typer.Option(help="Hide the browser window")] = False,
 ) -> None:
     page_storage = LocalPageStorage(output.with_suffix(""))
 
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
-        viewer = PlaywrightViewer(browser.new_page(), viewer_url, image_selector)
+        context = playwright.chromium.launch_persistent_context(
+            profile, headless=headless
+        )
+        viewer = PlaywrightViewer(context.new_page(), viewer_url, image_selector)
+
+        while not viewer.is_signed_in():
+            input("Sign in and press Enter")
 
         bind(viewer, page_storage, build_pdf, probe_page, output)
 
-        browser.close()
+        context.close()
 
 
 def main() -> None:
