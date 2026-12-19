@@ -22,6 +22,7 @@ jobs:
   build:
     name: Build
 
-    uses: ./.github/workflows/python-build.yml
+    uses: grabreu/workflows/.github/workflows/python-build.yml@f588e290f4da2b64e8184fb047b3e345b992a5a3
     with:
       working-directory: .
+      install-playwright: true
