@@ -17,3 +17,15 @@ def test_reports_a_page_not_saved_as_missing(tmp_path: Path) -> None:
     page_storage = LocalPageStorage(tmp_path)
 
     assert not page_storage.has_page(1)
+
+
+def test_lists_the_page_paths_in_order(tmp_path: Path) -> None:
+    page_storage = LocalPageStorage(tmp_path)
+
+    paths = page_storage.page_paths(3)
+
+    assert paths == [
+        tmp_path / "0001.jpg",
+        tmp_path / "0002.jpg",
+        tmp_path / "0003.jpg",
+    ]

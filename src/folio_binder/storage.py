@@ -14,5 +14,8 @@ class LocalPageStorage(PageStorage):
         self.folder.mkdir(parents=True, exist_ok=True)
         self._page_path(page).write_bytes(image)
 
+    def page_paths(self, total_pages: int) -> list[Path]:
+        return [self._page_path(page) for page in range(1, total_pages + 1)]
+
     def _page_path(self, page: int) -> Path:
         return self.folder / f"{page:04d}.jpg"
