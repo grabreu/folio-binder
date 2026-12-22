@@ -1,13 +1,27 @@
-# tankobon
+# Tankobon
 
 [![Pipeline](https://github.com/grabreu/tankobon/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/grabreu/tankobon/actions/workflows/pipeline.yml)
 [![License](https://img.shields.io/github/license/grabreu/tankobon)](LICENSE)
 
-Command line tool that downloads the page images of a web viewer and binds them into one PDF.
+Command line tool that binds the pages of a web viewer into a single PDF volume.
 
 For lawful content that has no download button.
 
-Docs: [`adr`](docs/adr), [`runbooks`](docs/runbooks).
+Docs: [`adr`](docs/adr).
+
+## Architecture
+
+```mermaid
+flowchart LR
+  user((User)) --> cli[CLI<br/>Python<br/>Playwright]
+  cli -->|opens and downloads| viewer[Web viewer]
+  cli -->|page images| folder[(Local folder)]
+  folder -->|img2pdf| pdf[PDF]
+```
+
+| Component | Stack                                | Path                             |
+| --------- | ------------------------------------ | -------------------------------- |
+| CLI       | Python, Typer, Playwright, `img2pdf` | [`src/tankobon`](src/tankobon)   |
 
 ## Run
 

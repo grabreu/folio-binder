@@ -5,14 +5,13 @@ Humans: see [README.md](README.md).
 
 ## Project context
 
-Command line tool that downloads the page images of a web viewer and binds them into one PDF. Python, Playwright and `img2pdf`.
+Command line tool that binds the pages of a web viewer into a single PDF volume. Python, Playwright and `img2pdf`.
 
 | Path            | What              |
 | --------------- | ----------------- |
 | `src`           | The tool          |
 | `tests`         | Tests             |
 | `docs/adr`      | Decision records  |
-| `docs/runbooks` | Manual procedures |
 
 ## Before you start
 
