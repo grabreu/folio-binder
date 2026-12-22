@@ -22,7 +22,11 @@ jobs:
   build:
     name: Build
 
-    uses: grabreu/workflows/.github/workflows/python-build.yml@f588e290f4da2b64e8184fb047b3e345b992a5a3
+    uses: grabreu/workflows/.github/workflows/python-build-sonar.yml@4024a7e789fa513f4d2b7c48bc1e82fcf938d161
     with:
       working-directory: .
       install-playwright: true
+      organization: grabreu
+      project-key: grabreu_tankobon
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
