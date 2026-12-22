@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from folio_binder.binding import PageStorage
+from tankobon.binding import PageStorage
 
 
 class LocalPageStorage(PageStorage):

@@ -3,7 +3,7 @@ from urllib.parse import parse_qs, urljoin, urlparse
 
 from playwright.sync_api import Page, TimeoutError
 
-from folio_binder.binding import Viewer
+from tankobon.binding import Viewer
 
 
 class PlaywrightViewer(Viewer):

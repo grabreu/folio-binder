@@ -5,7 +5,7 @@ import pytest
 from PIL import Image
 from playwright.sync_api import Page, sync_playwright
 
-from folio_binder.viewer import PlaywrightViewer
+from tankobon.viewer import PlaywrightViewer
 
 IMAGE_SELECTOR = 'img[alt="Página {page}"]'
 
@@ -52,7 +52,7 @@ def test_pauses_before_downloading_a_page(
     browser_page: Page, viewer_url: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     pauses: list[float] = []
-    monkeypatch.setattr("folio_binder.viewer.time.sleep", pauses.append)
+    monkeypatch.setattr("tankobon.viewer.time.sleep", pauses.append)
     viewer = PlaywrightViewer(browser_page, viewer_url, IMAGE_SELECTOR, pause_seconds=2)
 
     viewer.download_page(1)

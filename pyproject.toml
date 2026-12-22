@@ -1,5 +1,5 @@
 [project]
-name = "folio-binder"
+name = "tankobon"
 version = "0.1.0"
 description = "Command line tool that downloads the page images of a web viewer and binds them into one PDF."
 readme = "README.md"
@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-folio-binder = "folio_binder.cli:main"
+tankobon = "tankobon.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.12.10,<0.13.0"]

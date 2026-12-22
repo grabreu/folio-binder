@@ -3,7 +3,7 @@ from pathlib import Path
 import pikepdf
 from PIL import Image
 
-from folio_binder.pdf import build_pdf
+from tankobon.pdf import build_pdf
 
 
 def test_builds_one_page_per_image_in_order(tmp_path: Path) -> None:
