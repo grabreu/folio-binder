@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from folio_binder.storage import LocalPageStorage
+from tankobon.storage import LocalPageStorage
 
 
 def test_saves_the_page_in_a_new_folder(tmp_path: Path) -> None:

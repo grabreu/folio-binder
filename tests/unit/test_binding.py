@@ -3,7 +3,7 @@ from unittest.mock import Mock, call, create_autospec
 
 import pytest
 
-from folio_binder.binding import (
+from tankobon.binding import (
     PageStorage,
     PdfBuilder,
     Viewer,

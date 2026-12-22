@@ -4,7 +4,7 @@ from pathlib import Path
 import pikepdf
 import pytest
 
-from folio_binder.cli import main
+from tankobon.cli import main
 
 
 def test_binds_the_whole_viewer_into_a_pdf(
@@ -15,7 +15,7 @@ def test_binds_the_whole_viewer_into_a_pdf(
         sys,
         "argv",
         [
-            "folio-binder",
+            "tankobon",
             viewer_url,
             "--image-selector",
             'img[alt="Página {page}"]',

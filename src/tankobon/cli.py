@@ -4,12 +4,12 @@ from typing import Annotated
 import typer
 from playwright.sync_api import sync_playwright
 
-from folio_binder.binding import bind
-from folio_binder.pdf import build_pdf
-from folio_binder.storage import LocalPageStorage
-from folio_binder.viewer import PlaywrightViewer
+from tankobon.binding import bind
+from tankobon.pdf import build_pdf
+from tankobon.storage import LocalPageStorage
+from tankobon.viewer import PlaywrightViewer
 
-DEFAULT_PROFILE = Path.home() / ".folio-binder" / "profile"
+DEFAULT_PROFILE = Path.home() / ".tankobon" / "profile"
 
 
 def bind_command(
