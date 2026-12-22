@@ -12,6 +12,7 @@ Command line tool that binds the pages of a web viewer into a single PDF volume.
 | `src`           | The tool          |
 | `tests`         | Tests             |
 | `docs/adr`      | Decision records  |
+| `docs/runbooks` | Manual procedures |
 
 ## Before you start
 

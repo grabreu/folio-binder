@@ -7,7 +7,7 @@ Command line tool that binds the pages of a web viewer into a single PDF volume.
 
 For lawful content that has no download button.
 
-Docs: [`adr`](docs/adr).
+Docs: [`adr`](docs/adr), [`runbooks`](docs/runbooks).
 
 ## Architecture
 
