@@ -22,7 +22,7 @@ jobs:
   build:
     name: Build
 
-    uses: grabreu/workflows/.github/workflows/python-build-sonar.yml@4024a7e789fa513f4d2b7c48bc1e82fcf938d161
+    uses: grabreu/workflows/.github/workflows/python-build-sonar.yml@d34d602d3fdda7400f8f52e5a61d6ec50ed57732
     with:
       working-directory: .
       install-playwright: true
